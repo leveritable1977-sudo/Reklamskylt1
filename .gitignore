@@ -1,5 +1,15 @@
+# Byggmapp och kompilerade filer
 build/
-reklamskylt
-*.exe
 *.o
+*.obj
+*.exe
 *.out
+reklamskylt
+
+# Editor- och systemfiler
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
