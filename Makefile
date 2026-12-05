@@ -1,15 +1,20 @@
-CXX := g++
-CXXFLAGS := -std=c++17 -Wall -Wextra -Wpedantic
+CXX       := g++
+CXXFLAGS  := -std=c++17 -Wall -Wextra -Wpedantic -Iinclude
 BUILD_DIR := build
-TARGET := $(BUILD_DIR)/reklamskylt
-SRC := Customer.cpp
+TARGET    := $(BUILD_DIR)/reklamskylt
+
+SRCS := src/main.cpp src/Kund.cpp
+OBJS := $(patsubst src/%.cpp,$(BUILD_DIR)/%.o,$(SRCS))
 
 .PHONY: all clean run
 
 all: $(TARGET)
 
-$(TARGET): $(SRC) | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $< -o $@
+$(TARGET): $(OBJS) | $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) $^ -o $@
+
+$(BUILD_DIR)/%.o: src/%.cpp | $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
