@@ -3,7 +3,7 @@ CXXFLAGS  := -std=c++17 -Wall -Wextra -Wpedantic -Iinclude
 BUILD_DIR := build
 TARGET    := $(BUILD_DIR)/reklamskylt
 
-SRCS := src/main.cpp src/Kund.cpp src/Reklamskylt.cpp src/Meny.cpp
+SRCS := $(wildcard src/*.cpp)
 OBJS := $(patsubst src/%.cpp,$(BUILD_DIR)/%.o,$(SRCS))
 
 .PHONY: all clean run
