@@ -1,10 +1,11 @@
 CXX       := g++
-CXXFLAGS  := -std=c++17 -Wall -Wextra -Wpedantic -Iinclude
+CXXFLAGS  := -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -MMD -MP
 BUILD_DIR := build
 TARGET    := $(BUILD_DIR)/reklamskylt
 
 SRCS := $(wildcard src/*.cpp)
 OBJS := $(patsubst src/%.cpp,$(BUILD_DIR)/%.o,$(SRCS))
+DEPS := $(OBJS:.o=.d)
 
 .PHONY: all clean run
 
@@ -22,3 +23,5 @@ run: $(TARGET)
 
 clean:
 	rm -rf $(BUILD_DIR)
+
+-include $(DEPS)
