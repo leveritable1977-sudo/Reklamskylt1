@@ -4,6 +4,8 @@ build/
 *.obj
 *.exe
 *.out
+*.d
+*.gch
 reklamskylt
 
 # Editor- och systemfiler
