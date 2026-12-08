@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Designdokument – Reklamskylt (`Reklamskylt1`)
 
 ## 1. Syfte och arkitekturöversikt
@@ -49,3 +50,19 @@ Designen verifieras genom testfallen i `docs/testfall.md` och `docs/sparbarhetsm
 * **Ogiltig kunddata (`TC05`)**: Verifierar `REQ 08`, `REQ 09`, `REQ 12` (tom meddelandelista, ogiltig vikt).
 * **Ogiltig meny- och simuleringsindata (`TC06`)**: Verifierar `REQ 06`, `REQ 09`.
 * **Strikt bygge och avslut (`TC07`)**: Verifierar `REQ 10`, `REQ 11` (`make` med `-Wall -Wextra -Wpedantic` och avslut via menyval).
+=======
+# Designdokument – Reklamskylt
+
+## Översikt
+Objektorienterad simulering av en digital reklamskylt i C++17 med kundhantering, viktad annonsvisning och menyflöde.
+
+## Huvudklasser och ansvar
+- **Kund**: Lagrar kunddata och annonsvikt.
+- **Reklamskylt**: Hanterar annonser och viktat slumpmässigt urval över simuleringar.
+- **Annonsvisning**: Ansvarar för visningslogik och utskrift av vald annons.
+- **Meny**: Hanterar användarval och flöde i terminalen.
+
+## Data och flöde
+- Kunddata läses in från fil (`kunder.txt`).
+- Viktad slumpning styr sannolikheten för varje annons utan direkt upprepning i följd.
+>>>>>>> origin/main
