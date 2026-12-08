@@ -3,4 +3,7 @@ Farmor Ankas Pajer|3000|Köp paj hos Farmor Anka;Skynda innan Mårten ätit alla
 Svarte Petters Svartbyggen|1500|Låt Petter bygga åt dig;Bygga svart? Ring Petter
 Långbens detektivbyrå|4000|Mysterier? Ring Långben;Långben fixar biffen
 Reklambyråns egen annons|1000|Synas här? IOTs Reklambyrå
+<<<<<<< HEAD
 
+=======
+>>>>>>> main
