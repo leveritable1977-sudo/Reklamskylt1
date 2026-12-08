@@ -1,0 +1,40 @@
+
+
+=== TESTKÖRNING: 2026-12-08 ===
+[TC01] Visa kunder och meddelanden: GODKÄND (5 kunder, 12 meddelanden visades)
+[TC02] Enskild visning: GODKÄND
+Kund: Hederlige Harrys Bilar
+Meddelande: Köp bil hos Harry
+Visningstid: 20 sek
+
+[TC03 & TC04] Simulering 1000 visningar -> Statistik: GODKÄND
+Hederlige Harrys Bilar (vikt 5000): 301 visningar
+Farmor Ankas Pajer (vikt 3000): 222 visningar
+Svarte Petters Svartbyggen (vikt 1500): 109 visningar
+Långbens detektivbyrå (vikt 4000): 276 visningar
+Reklambyråns egen annons (vikt 1000): 93 visningar
+Totalt: 1001 visningar
+
+
+
+
+
+[TC05] Tom meddelandelista och ogiltig vikt: GODKÄND
+- Rader med tom meddelandelista (t.ex. KundTomLista;1000; och Tom Annonsör;1000;) filtrerades bort vid inläsning.
+- Menyval 1 (visa kunder), 2 (nästa annons), 4 (10 simulerade visningar) och 3 (statistik) kördes utan krasch eller fel.
+
+[TC06] Ogiltig menyindata och ogiltigt simuleringsantal: GODKÄND
+- Ogiltig text (abc) och val utanför menyn (99) avvisades utan krasch eller oändlig loop.
+- Ogiltigt simuleringsantal (0 och -5) avvisades med meddelande utan krasch.
+
+| TC07 - REQ 10, REQ 11 (Kompilering med strikta flaggor och kontrollerad avslutning) | 
+Projektet finns i `include/` och `src/` med `Makefile` (C++17, `-Wall -Wextra -Wpedantic`).
+ Indata: `make` och menyval för avslut. | 
+ 1. Kör `make` i terminalen och kontrollera utdata. 
+ 2. Starta programmet och välj avslut i menyn. | 
+ Bygget går igenom i C++17 utan fel eller varningar med `-Wall -Wextra -Wpedantic`,
+  och programmet avslutas kontrollerat via huvudloopen. | 
+  Kompileringen gav inga varningar eller fel och programmet avslutades kontrollerat. |
+   Godkänd |
+
+**Sammanfattning:** Allt är testat — **Godkänd** (TC01–TC07).
