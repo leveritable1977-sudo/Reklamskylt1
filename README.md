@@ -1,6 +1,6 @@
-# Reklamskylt
+# Reklamskylt (`Reklamskylt1`)
 
-Konsolbaserat C++-program som hanterar kunder, vikt och meddelanden för en reklamskylt.
+Konsolbaserat C++17-program som simulerar en digital reklamskylt med kundregister, viktat slumpurval utan direkt upprepning, meddelandeval, visningspresentation, körningsstatistik och menyhantering.
 
 ## Krav
 
@@ -10,7 +10,8 @@ Konsolbaserat C++-program som hanterar kunder, vikt och meddelanden för en rekl
 
 ## Projektstruktur
 
-Reklamskylt/
+```text
+Reklamskylt1/
 ├── .gitignore
 ├── Makefile
 ├── README.md
@@ -21,7 +22,8 @@ Reklamskylt/
 │   ├── Meny.o
 │   └── reklamskylt
 ├── data/
-│   └── kunder.txt
+│   ├── kunder.txt
+│   └── testresultat.txt
 ├── docs/
 │   ├── kravspecifikation.md
 │   ├── designdokument.md
@@ -35,21 +37,36 @@ Reklamskylt/
     ├── main.cpp
     ├── Kund.cpp
     ├── Reklamskylt.cpp
-    └── Meny.cp
+    └── Meny.cpp
+include/ – headerfiler (Kund.hpp, Reklamskylt.hpp, Meny.hpp)
 
-- `include/` – headerfiler (`Kund.hpp`, `Reklamskylt.hpp`, `Meny.hpp`)
-- `src/` – källkodsfiler (`main.cpp`, `Kund.cpp`, `Reklamskylt.cpp`, `Meny.cpp`)
-- `data/` – kundregister (`kunder.txt`)
-- `docs/` – projektdokumentation (`kravspecifikation.md`, `designdokument.md`, `testfall.md`, `sparbarhetsmatris.md`)
-- `build/` – genererade byggfiler (ignoreras av Git)
-- `Makefile` – byggregler och standardflaggor
+src/ – källkodsfiler (main.cpp, Kund.cpp, Reklamskylt.cpp, Meny.cpp)
 
-## Bygg och kör
+data/ – kundregister (kunder.txt) och testresultat (testresultat.txt)
 
-```bash
+docs/ – projektdokumentation:
+
+kravspecifikation.md – funktionella, felhanterande och testbara krav (REQ 01–REQ 12)
+
+designdokument.md – arkitektur, klassansvar (Kund, Reklamskylt, Meny), regler och minneshantering
+
+testfall.md – verifieringsscenarier och testresultat (TC01–TC07)
+
+sparbarhetsmatris.md – koppling mellan krav, moduler/filer, indata och testfall
+
+build/ – genererade objektfiler och binär (ignoreras i .gitignore)
+
+Makefile – byggregler i C++17 med flaggorna -Wall -Wextra -Wpedantic
+
+Bygg och kör
+Kompilera och starta programmet:
+
+Bash
 make
 ./build/reklamskylt
 För att rensa byggfiler:
 
 Bash
 make clean
+Dokumentation
+Se mappen docs/ för fullständig genomgång av krav (kravspecifikation.md), systemdesign (designdokument.md), testfall (testfall.md) och kravspårning (sparbarhetsmatris.md).
