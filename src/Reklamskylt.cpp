@@ -172,7 +172,18 @@ Annonsvisning Reklamskylt::nastaAnnons() {
     visning.visningstidSek = 20;
     return visning;
 }
+int Reklamskylt::simuleraVisningar(int antal) {
+    if (kunder_.empty() || antal <= 0) {
+        return 0;
+    }
 
+    int genomforda = 0;
+    for (int i = 0; i < antal; ++i) {
+        nastaAnnons();
+        ++genomforda;
+    }
+    return genomforda;
+}
 const KundLista& Reklamskylt::kunder() const {
     return kunder_;
 }

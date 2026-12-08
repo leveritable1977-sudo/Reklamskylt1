@@ -20,6 +20,7 @@ public:
 
     bool lasFranFil(const std::string& sokvag);
     Annonsvisning nastaAnnons();
+    int simuleraVisningar(int antal);
     const KundLista& kunder() const;
 
 private:

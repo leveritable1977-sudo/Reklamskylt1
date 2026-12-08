@@ -11,6 +11,7 @@ void Meny::kor() {
         std::cout << "1. Visa kunder och meddelanden\n";
         std::cout << "2. Visa nästa annons\n";
         std::cout << "3. Visa statistik\n";
+        std::cout << "4. Simulera flera visningar\n";
         std::cout << "0. Avsluta\n";
         std::cout << "Val: ";
 
@@ -37,6 +38,9 @@ void Meny::kor() {
             case 3:
                 visaStatistik();
                 break;
+            case 4:
+                simuleraVisningar();
+                break;
             case 0:
                 std::cout << "Avslutar programmet.\n";
                 return;
@@ -46,7 +50,31 @@ void Meny::kor() {
         }
     }
 }
+void Meny::simuleraVisningar() {
+    if (skylt_.kunder().empty()) {
+        std::cout << "Inga kunder inlästa.\n";
+        return;
+    }
 
+    std::cout << "Ange antal visningar att simulera: ";
+    int antal = 0;
+    if (!(std::cin >> antal)) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Ogiltigt antal. Ange ett positivt heltal.\n";
+        return;
+    }
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+    if (antal <= 0) {
+        std::cout << "Antalet visningar måste vara större än 0.\n";
+        return;
+    }
+
+    int korda = skylt_.simuleraVisningar(antal);
+    std::cout << "Genomförde " << korda
+              << " simulerade visningar. Välj 3 för att se statistik.\n";
+}
 void Meny::visaKunder() const {
     const auto& kundlista = skylt_.kunder();
     if (kundlista.empty()) {
