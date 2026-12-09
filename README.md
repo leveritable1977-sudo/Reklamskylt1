@@ -4,9 +4,9 @@ Konsolbaserat C++17-program som simulerar en digital reklamskylt med kundregiste
 
 ## Krav
 
-- `g++` med stöd för C++17 (i WSL/Ubuntu eller Linux)
-- `make`
-- Git
+* `g++` med stöd för C++17 (i WSL/Ubuntu eller Linux)
+* `make`
+* Git
 
 ## Projektstruktur
 
@@ -42,21 +42,21 @@ include/ – headerfiler (Kund.hpp, Reklamskylt.hpp, Meny.hpp)
 
 src/ – källkodsfiler (main.cpp, Kund.cpp, Reklamskylt.cpp, Meny.cpp)
 
-data/ – kundregister (kunder.txt) och testresultat (testresultat.txt)
+data/ – kundregister (kunder.txt) och verifierade testkörningar (testresultat.txt)
 
 docs/ – projektdokumentation:
 
 kravspecifikation.md – funktionella, felhanterande och testbara krav (REQ 01–REQ 12)
 
-designdokument.md – arkitektur, klassansvar (Kund, Reklamskylt, Meny), regler och minneshantering
+designdokument.md – arkitektur, algoritm- och designjämförelser, klassansvar (Kund, Reklamskylt, Meny), regler och minneshantering
 
-testfall.md – verifieringsscenarier och testresultat (TC01–TC07)
+testfall.md – verifieringsscenarier (TC01–TC07), förbättringar efter testning samt slutsatser om fördelning, gränsfall och risker
 
 sparbarhetsmatris.md – koppling mellan krav, moduler/filer, indata och testfall
 
-build/ – genererade objektfiler och binär (ignoreras i .gitignore)
+build/ – genererade objektfiler och binär (reklamskylt)
 
-Makefile – byggregler i C++17 med flaggorna -Wall -Wextra -Wpedantic
+Makefile – byggregler i standard C++17 med flaggorna -Wall -Wextra -Wpedantic
 
 Bygg och kör
 Kompilera och starta programmet:
@@ -69,4 +69,4 @@ För att rensa byggfiler:
 Bash
 make clean
 Dokumentation
-Se mappen docs/ för fullständig genomgång av krav (kravspecifikation.md), systemdesign (designdokument.md), testfall (testfall.md) och kravspårning (sparbarhetsmatris.md).
+Se mappen docs/ för fullständig genomgång av krav (kravspecifikation.md), systemdesign och algoritmjämförelser (designdokument.md), testfall och fördelningsanalys (testfall.md) samt kravspårning (sparbarhetsmatris.md). Verifierade körloggar finns i data/testresultat.txt.
