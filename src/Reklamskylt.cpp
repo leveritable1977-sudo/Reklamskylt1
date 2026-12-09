@@ -116,15 +116,13 @@ Annonsvisning Reklamskylt::nastaAnnons() {
         throw std::runtime_error("Inga kunder inlästa i Reklamskylt");
     }
 
-    int totalVikt = 0;
+   int totalVikt = 0;
     for (const auto& kundPtr : kunder_) {
         if (!kundPtr) {
             continue;
         }
-        int effektivVikt = (kundPtr.get() == senastVisad_ && kunder_.size() > 1)
-                               ? 0
-                               : kundPtr->vikt();
-        totalVikt += effektivVikt;
+        const bool arSenast = (kundPtr.get() == senastVisad_ && kunder_.size() > 1);
+        totalVikt += arSenast ? 0 : kundPtr->vikt();
     }
 
     if (totalVikt <= 0) {
@@ -139,16 +137,14 @@ Annonsvisning Reklamskylt::nastaAnnons() {
     std::uniform_int_distribution<int> dist(1, totalVikt);
     int slumpTal = dist(slump_);
 
-    int ackumulerad = 0;
+   int ackumulerad = 0;
     Kund* valdKund = nullptr;
     for (const auto& kundPtr : kunder_) {
         if (!kundPtr) {
             continue;
         }
-        int effektivVikt = (kundPtr.get() == senastVisad_ && kunder_.size() > 1)
-                               ? 0
-                               : kundPtr->vikt();
-        ackumulerad += effektivVikt;
+        const bool arSenast = (kundPtr.get() == senastVisad_ && kunder_.size() > 1);
+        ackumulerad += arSenast ? 0 : kundPtr->vikt();
         if (slumpTal <= ackumulerad) {
             valdKund = kundPtr.get();
             break;
@@ -166,11 +162,7 @@ Annonsvisning Reklamskylt::nastaAnnons() {
     valdKund->okaVisningar();
     senastVisad_ = valdKund;
 
-    Annonsvisning visning;
-    visning.kundnamn = valdKund->namn();
-    visning.meddelande = valtMeddelande;
-    visning.visningstidSek = 20;
-    return visning;
+   return Annonsvisning{valdKund->namn(), valtMeddelande, 20};
 }
 
 const KundLista& Reklamskylt::kunder() const {
