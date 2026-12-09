@@ -43,3 +43,31 @@ Totalt: 10000 visningar
 - Byggt med C++17 och -Wall -Wextra -Wpedantic utan fel eller varningar, samt kontrollerad avslutning via huvudloopen.
 
 **Sammanfattning:** Allt är testat — **Godkänd** (TC01–TC07).
+
+--- Kompletterande TC05-körning (2026-12-09) – Konfliktmarkörer, tom/avklippt fil och ogiltiga vikter ---
+[TC05 – Del 1] Konfliktmarkörer (<<<<<<< HEAD, =======, >>>>>>> main), rad utan avgränsare och trasig vikt: GODKÄND
+- Programmet kraschade inte, ignorerade/hoppade över ogiltiga rader och läste in de 5 giltiga kunderna med sina meddelanden.
+
+[TC05 – Del 2] Tom fil (0 byte): GODKÄND
+- Skrev ut "Fel: Inga giltiga kunder hittades i kunder.txt." samt "Fel: Kunde inte läsa kundfilen: kunder.txt" och avslutade säkert utan att öppna menyn eller orsaka division med noll.
+
+[TC05 – Del 3] Avklippt fil / ofullständig post: GODKÄND
+- Läste in fullständig post ("Hederlige Harrys Bilar", vikt 5000, 3 meddelanden) och öppnade menyn utan krasch eller trasiga rader.
+
+[TC05 – Del 4] Vikt 0, negativ vikt (-100) och tom meddelandelista (|-format): GODKÄND
+- Avvisade "NollViktKund|0|..." ("Ogiltig vikt på rad 1 (ignoreras)"), "NegativViktKund|-100|..." ("Ogiltig vikt på rad 2 (ignoreras)") och "UtanMeddelandenKund|1000|" ("Kunde inte skapa kund på rad 3 (Minst ett meddelande krävs)").
+- Avslutade säkert när inga giltiga kunder återstod utan krasch.
+
+--- Kompletterande TC05-körning (2026-12-09) – Konfliktmarkörer, tom/avklippt fil och ogiltiga vikter ---
+[TC05 – Del 1] Konfliktmarkörer (<<<<<<< HEAD, =======, >>>>>>> main), rad utan avgränsare och trasig vikt: GODKÄND
+- Programmet kraschade inte, ignorerade/hoppade över ogiltiga rader och läste in de 5 giltiga kunderna med sina meddelanden.
+
+[TC05 – Del 2] Tom fil (0 byte): GODKÄND
+- Skrev ut "Fel: Inga giltiga kunder hittades i kunder.txt." samt "Fel: Kunde inte läsa kundfilen: kunder.txt" och avslutade säkert utan att öppna menyn eller orsaka division med noll.
+
+[TC05 – Del 3] Avklippt fil / ofullständig post: GODKÄND
+- Läste in fullständig post ("Hederlige Harrys Bilar", vikt 5000, 3 meddelanden) och öppnade menyn utan krasch eller trasiga rader.
+
+[TC05 – Del 4] Vikt 0, negativ vikt (-100) och tom meddelandelista (|-format): GODKÄND
+- Avvisade "NollViktKund|0|..." ("Ogiltig vikt på rad 1 (ignoreras)"), "NegativViktKund|-100|..." ("Ogiltig vikt på rad 2 (ignoreras)") och "UtanMeddelandenKund|1000|" ("Kunde inte skapa kund på rad 3 (Minst ett meddelande krävs)").
+- Avslutade säkert när inga giltiga kunder återstod utan krasch.
