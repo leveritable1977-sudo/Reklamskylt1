@@ -3,6 +3,13 @@
 #include <limits>
 #include <string>
 
+namespace {
+void rensaInmatning() {
+    std::cin.clear();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+} // namespace
+
 Meny::Meny(Reklamskylt& skylt) : skylt_(skylt) {}
 
 void Meny::kor() {
@@ -17,8 +24,7 @@ void Meny::kor() {
 
         int val = 0;
         if (!(std::cin >> val)) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            rensaInmatning();
             std::cout << "Ogiltig inmatning. Ange en siffra.\n";
             continue;
         }
