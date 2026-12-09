@@ -3,6 +3,12 @@
 #include <limits>
 #include <string>
 
+namespace {
+void rensaInmatning() {
+    std::cin.clear();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+} // namespace
 Meny::Meny(Reklamskylt& skylt) : skylt_(skylt) {}
 
 void Meny::kor() {
@@ -15,10 +21,9 @@ void Meny::kor() {
         std::cout << "0. Avsluta\n";
         std::cout << "Val: ";
 
-        int val = 0;
+      int val = 0;
         if (!(std::cin >> val)) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            rensaInmatning();
             std::cout << "Ogiltig inmatning. Ange en siffra.\n";
             continue;
         }
@@ -56,11 +61,10 @@ void Meny::simuleraVisningar() {
         return;
     }
 
-    std::cout << "Ange antal visningar att simulera: ";
+   std::cout << "Ange antal visningar att simulera: ";
     int antal = 0;
     if (!(std::cin >> antal)) {
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        rensaInmatning();
         std::cout << "Ogiltigt antal. Ange ett positivt heltal.\n";
         return;
     }
