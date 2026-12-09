@@ -11,4 +11,5 @@ private:
     Reklamskylt& skylt_;
     void visaKunder() const;
     void visaStatistik() const;
+    void simuleraVisningar();
 };
