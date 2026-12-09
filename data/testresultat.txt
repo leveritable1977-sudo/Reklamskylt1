@@ -1,23 +1,35 @@
-
-
-=== TESTKÖRNING: 2026-12-08 ===
+== TESTKÖRNING: 2026-12-08 / 2026-12-09 ===
 [TC01] Visa kunder och meddelanden: GODKÄND (5 kunder, 12 meddelanden visades)
 [TC02] Enskild visning: GODKÄND
 Kund: Hederlige Harrys Bilar
 Meddelande: Köp bil hos Harry
 Visningstid: 20 sek
 
-[TC03 & TC04] Simulering 1000 visningar -> Statistik: GODKÄND
+[TC03] Simulering 1000 visningar -> Ingen direkt upprepning & statistik: GODKÄND
 Hederlige Harrys Bilar (vikt 5000): 301 visningar
 Farmor Ankas Pajer (vikt 3000): 222 visningar
 Svarte Petters Svartbyggen (vikt 1500): 109 visningar
 Långbens detektivbyrå (vikt 4000): 276 visningar
 Reklambyråns egen annons (vikt 1000): 93 visningar
-Totalt: 1001 visningar
+Totalt: 1001 visningar (1 enskild visning i TC02 + 1000 simulerade visningar)
 
+[TC04] Längre simuleringar (5000 och 10000 visningar) -> Viktad fördelning: GODKÄND
 
+Körning A – 5000 visningar:
+- Hederlige Harrys Bilar (vikt 5000): 1515 visningar (30,30 %)
+- Långbens detektivbyrå (vikt 4000): 1354 visningar (27,08 %)
+- Farmor Ankas Pajer (vikt 3000): 1114 visningar (22,28 %)
+- Svarte Petters Svartbyggen (vikt 1500): 630 visningar (12,60 %)
+- Reklambyråns egen annons (vikt 1000): 387 visningar (7,74 %)
+Totalt: 5000 visningar
 
-
+Körning B – 10000 visningar:
+- Hederlige Harrys Bilar (vikt 5000): 3047 visningar (30,47 %)
+- Långbens detektivbyrå (vikt 4000): 2663 visningar (26,63 %)
+- Farmor Ankas Pajer (vikt 3000): 2218 visningar (22,18 %)
+- Svarte Petters Svartbyggen (vikt 1500): 1246 visningar (12,46 %)
+- Reklambyråns egen annons (vikt 1000): 826 visningar (8,26 %)
+Totalt: 10000 visningar
 
 [TC05] Tom meddelandelista och ogiltig vikt: GODKÄND
 - Rader med tom meddelandelista (t.ex. KundTomLista;1000; och Tom Annonsör;1000;) filtrerades bort vid inläsning.
@@ -27,14 +39,7 @@ Totalt: 1001 visningar
 - Ogiltig text (abc) och val utanför menyn (99) avvisades utan krasch eller oändlig loop.
 - Ogiltigt simuleringsantal (0 och -5) avvisades med meddelande utan krasch.
 
-| TC07 - REQ 10, REQ 11 (Kompilering med strikta flaggor och kontrollerad avslutning) | 
-Projektet finns i `include/` och `src/` med `Makefile` (C++17, `-Wall -Wextra -Wpedantic`).
- Indata: `make` och menyval för avslut. | 
- 1. Kör `make` i terminalen och kontrollera utdata. 
- 2. Starta programmet och välj avslut i menyn. | 
- Bygget går igenom i C++17 utan fel eller varningar med `-Wall -Wextra -Wpedantic`,
-  och programmet avslutas kontrollerat via huvudloopen. | 
-  Kompileringen gav inga varningar eller fel och programmet avslutades kontrollerat. |
-   Godkänd |
+[TC07] Kompilering med strikta flaggor och kontrollerad avslutning: GODKÄND
+- Byggt med C++17 och -Wall -Wextra -Wpedantic utan fel eller varningar, samt kontrollerad avslutning via huvudloopen.
 
 **Sammanfattning:** Allt är testat — **Godkänd** (TC01–TC07).
