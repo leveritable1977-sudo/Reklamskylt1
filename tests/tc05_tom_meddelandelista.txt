@@ -1,0 +1,2 @@
+KundTomLista;1000;
+Tom Annonsör;1000;

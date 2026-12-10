@@ -1,0 +1,10 @@
+<<<<<<< HEAD
+=======
+>>>>>>> main
+RadUtanAvgransare
+TrasigViktKund|abc|Meddelande 1
+Hederlige Harrys Bilar|5000|Köp bil hos Harry;Köp en till bil;Byt in din gamla bil
+Långbens detektivbyrå|4000|Vi hittar det mesta;Snabba ledtrådar
+Farmor Ankas Pajer|3000|Nybakade pajer;Äppelpaj hela dagen;Kaffe och paj
+Svarte Petters Svartbyggen|1500|Vi bygger allt;Snabb leverans
+Reklambyråns egen annons|1000|Boka plats på skylten;Synas lokalt

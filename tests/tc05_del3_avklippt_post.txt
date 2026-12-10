@@ -1,0 +1,2 @@
+Hederlige Harrys Bilar|5000|Köp bil hos Harry;Köp en till bil;Byt in din gamla bil
+AvklipptKund|3000|Ofullständig post utan
