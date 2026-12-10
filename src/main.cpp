@@ -4,7 +4,7 @@
 #include <string>
 
 int main(int argc, char* argv[]) {
-    std::string sokvag = (argc > 1) ? argv[1] : "kunder.txt";
+  std::string sokvag = (argc > 1) ? argv[1] : "data/kunder.txt";
 
     Reklamskylt skylt;
     if (!skylt.lasFranFil(sokvag)) {
