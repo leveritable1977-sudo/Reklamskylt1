@@ -1,0 +1,3 @@
+NollViktKund|0|Annons vid noll vikt
+NegativViktKund|-100|Annons vid negativ vikt
+UtanMeddelandenKund|1000|
