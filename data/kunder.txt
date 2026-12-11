@@ -1,5 +1,5 @@
-Hederlige Harrys Bilar|5000|Köp bil hos Harry;En god bilaffär (för Harry);Hederlige Harrys Bilar
-Farmor Ankas Pajer|3000|Köp paj hos Farmor Anka;Skynda innan Mårten ätit alla pajer
-Svarte Petters Svartbyggen|1500|Låt Petter bygga åt dig;Bygga svart? Ring Petter
-Långbens detektivbyrå|4000|Mysterier? Ring Långben;Långben fixar biffen
-Reklambyråns egen annons|1000|Synas här? IOTs Reklambyrå
+Hederlige Harrys Bilar|5000|Köp bil hos Harry;Köp en till bil;Byt in din gamla bil
+Långbens detektivbyrå|4000|Vi hittar det mesta;Snabba ledtrådar
+Farmor Ankas Pajer|3000|Nybakade pajer;Äppelpaj hela dagen;Kaffe och paj
+Svarte Petters Svartbyggen|1500|Vi bygger allt;Snabb leverans
+Reklambyråns egen annons|1000|Boka plats på skylten;Synas lokalt
